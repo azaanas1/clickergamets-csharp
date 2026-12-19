@@ -2,6 +2,8 @@
 
 A C# WPF clicker game built on .NET 10. THIS ONLY WORKS ON WINDOWS 10 AND 11!
 
+To run on Linux, check out the branch **linus**
+
 ---
 
 ## 🎮 How to Play (Choose One Option)
