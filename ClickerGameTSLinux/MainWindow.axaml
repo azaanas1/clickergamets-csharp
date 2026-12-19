@@ -1,0 +1,8 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ClickerGameTSLinux.MainWindow"
+        Title="ClickerGameTS v2.3 — The Circuit Update"
+        Width="1440" Height="920" MinWidth="980" MinHeight="680"
+        WindowStartupLocation="CenterScreen" Background="#080D19">
+    <Grid x:Name="Root" Background="#080D19" />
+</Window>
