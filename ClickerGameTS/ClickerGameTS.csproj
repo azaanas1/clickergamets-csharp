@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ClickerGameTS</AssemblyName>
+    <RootNamespace>ClickerGameTS</RootNamespace>
+    <Version>2.3.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\ClickerGameTS.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\ClickerGameTS.ico" />
+    <Content Include="Assets\ClickerGameTS.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

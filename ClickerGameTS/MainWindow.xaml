@@ -1,0 +1,10 @@
+<Window x:Class="ClickerGameTS.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ClickerGameTS v2.3 — The Circuit Update"
+        Icon="pack://application:,,,/Assets/ClickerGameTS.ico"
+        Width="1440" Height="920" MinWidth="980" MinHeight="680"
+        WindowStartupLocation="CenterScreen" Background="#080D19"
+        FontFamily="Segoe UI" UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <Grid x:Name="Root" Background="#080D19" />
+</Window>
