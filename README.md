@@ -1,37 +1,65 @@
-# ClickerGameTS
+# Building & Running ClickerGameTS on Linux
 
-A C# WPF clicker game built on .NET 10. THIS ONLY WORKS ON WINDOWS 10 AND 11!
-
----
-
-## 🎮 How to Play (Choose One Option)
-
-### Option 1: Download Prebuilt Installer (Recommended for Players)
-No coding tools or .NET runtime installation required.
-
-1. Go to the **[Releases](../../releases)** page on GitHub.
-2. Download the latest **`ClickerGameTS_Setup.exe`**.
-3. Run the installer and follow the on-screen instructions to launch the game.
+**ClickerGameTS v2.3 (Codename: Circuit)** includes a native Linux port built with **Avalonia UI** and **.NET 10.0** inside the `ClickerGameTSLinux/` directory (available on the `linus` branch).
 
 ---
 
-### Option 2: Build from Source (For Developers)
-If you want to inspect the code or compile the game yourself using the `.slnx` solution file:
+## Prerequisites
 
-#### Prerequisites
-* .NET 10 SDK (or Visual Studio 2022 17.13+ / VS Code with C# Dev Kit)
-* Windows 10 / 11 (x64)
+1. **.NET 10.0 SDK**
+   * **Ubuntu 24.04+ / Debian 12+ :**
+     ```bash
+     sudo apt-get update && sudo apt-get install -y dotnet-sdk-10.0
+     ```
 
-#### Steps
-1. **Clone the repository:**
+2. **X11 / Font Desktop Libraries** *(required on minimal Linux installs or WSL)*
    ```bash
-   git clone https://github.com/azaanas1/clickergamets_csharp
-   cd ClickerGameTS_CSHARP
+   sudo apt-get install -y libice6 libsm6 libx11-6 libxext6 libxrender1 libxtst6 libxi6 libfontconfig1
    ```
 
-2. **Build and run using the `.slnx` solution:**
+---
+
+## Clone & Run from Source
+
+1. **Clone the repository and switch to the `linus` branch:**
    ```bash
-   dotnet build ClickerGameTS_CSHARP.slnx -c Release
-   dotnet run --project ClickerGameTS/ClickerGameTS.csproj -c Release
+   git clone -b linus https://github.com/azaanas1/clickergamets-csharp.git
+   cd clickergamets-csharp/ClickerGameTSLinux
    ```
-   *(Alternatively, double-click **`ClickerGameTS_CSHARP.slnx`** to open and run it in Visual Studio or VS Code.)*
+
+2. **Restore dependencies and launch the game:**
+   ```bash
+   dotnet restore
+   dotnet run
+   ```
+
+---
+
+## Compile a Standalone Linux Executable
+
+To build a single-file, self-contained binary that runs on any `linux-x64` machine without requiring the .NET runtime to be installed:
+
+```bash
+dotnet publish -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -o ./publish-linux
+chmod +x ./publish-linux/ClickerGameTSLinux
+```
+
+Run the compiled executable directly:
+
+```bash
+./publish-linux/ClickerGameTSLinux
+```
+
+*(For ARM64 Linux devices such as Raspberry Pi or ARM laptops, replace `-r linux-x64` with `-r linux-arm64`.)*
+
+---
+
+## Save File Location
+
+Your game progress automatically saves in JSON format at:
+
+```text
+~/.local/share/CGTGames/ClickerGameTS/save-v2.3.json
+```
+
+You can also export or import `.json` save files anytime from **Settings** inside the game. And forget to mention you can get a pre-built from releases!
